@@ -1,0 +1,8 @@
+[project]
+name = "receipt-parser"
+version = "0.1.0"
+description = "Parse transaction receipt JSON and report gas used and log counts."
+requires-python = ">=3.10"
+authors = [{ name = "Linnea Engstrom" }]
+[project.scripts]
+receipt = "src.cli:main"
