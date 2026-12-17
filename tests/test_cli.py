@@ -42,6 +42,16 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 0)
         self.assertIn('0xabc', output.getvalue())
 
+    def test_unknown_status_is_not_failed(self):
+        path = self._write_payload(
+            [{'transactionHash': '0xabc', 'status': '0x2', 'gasUsed': 10}]
+        )
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            code = main([str(path), '--failed-only'])
+        self.assertEqual(code, 0)
+        self.assertIn('no receipts matched', output.getvalue())
+
     def test_bad_file_returns_two(self):
         output = io.StringIO()
         errors = io.StringIO()
